@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✦ clifford attractor ✦</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="clifford.css" />
+  </head>
+  <body>
+
+    <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header>
+      <nav>
+        <div class="logo"><a href="index.html" style="color:inherit;text-decoration:none;">✦ Elle ✦</a></div>
+        <ul class="nav-links">
+          <li><a href="index.html#about">♡ about</a></li>
+          <li><a href="index.html#skills">✿ skills</a></li>
+          <li><a href="index.html#projects">★ projects</a></li>
+          <li><a href="clifford.html" class="nav-active">✧ attractor</a></li>
+          <li><a href="blog.html">ꕥ blog</a></li>
+          <li><a href="index.html#contact">✉ contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Toggle navigation">≡</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">✦ clifford attractor ✦</h1>
+      <p class="page-caption">a chaotic attractor animated by sweeping its four parameters</p>
+
+      <div class="controls">
+        <button class="btn" id="pause-btn" type="button" aria-pressed="false">pause</button>
+        <button class="btn" id="restart-btn" type="button">restart</button>
+        <div class="speed-group" role="group" aria-label="animation speed">
+          <button class="btn btn--speed" type="button" data-speed="0.5">0.5×</button>
+          <button class="btn btn--speed" type="button" data-speed="0.75">0.75×</button>
+          <button class="btn btn--speed is-active" type="button" data-speed="1">1×</button>
+          <button class="btn btn--speed" type="button" data-speed="2">2×</button>
+        </div>
+      </div>
+
+      <details class="poles" id="poles-panel">
+        <summary class="btn poles__toggle">poles</summary>
+        <div class="poles__body">
+          <p class="poles__hint">start / end for each parameter</p>
+          <div class="poles__grid">
+            <span></span><span class="poles__head">start</span><span class="poles__head">end</span>
+
+            <label class="poles__label" for="a-start">a</label>
+            <input id="a-start" type="number" step="0.001" min="-10" max="10" aria-label="a start" />
+            <input id="a-end" type="number" step="0.001" min="-10" max="10" aria-label="a end" />
+
+            <label class="poles__label" for="b-start">b</label>
+            <input id="b-start" type="number" step="0.001" min="-10" max="10" aria-label="b start" />
+            <input id="b-end" type="number" step="0.001" min="-10" max="10" aria-label="b end" />
+
+            <label class="poles__label" for="c-start">c</label>
+            <input id="c-start" type="number" step="0.001" min="-10" max="10" aria-label="c start" />
+            <input id="c-end" type="number" step="0.001" min="-10" max="10" aria-label="c end" />
+
+            <label class="poles__label" for="d-start">d</label>
+            <input id="d-start" type="number" step="0.001" min="-10" max="10" aria-label="d start" />
+            <input id="d-end" type="number" step="0.001" min="-10" max="10" aria-label="d end" />
+          </div>
+          <div class="poles__actions">
+            <button class="btn" id="poles-apply" type="button">apply</button>
+            <button class="btn btn--speed" id="poles-reset" type="button">reset</button>
+          </div>
+          <div id="poles-error" class="terminal-error" role="status"></div>
+        </div>
+      </details>
+
+      <section class="terminal-window pane pane--animation" aria-label="animation window">
+        <header class="terminal-bar">
+          <span class="dots" aria-hidden="true">
+            <span class="dot dot--pink"></span>
+            <span class="dot dot--lavender"></span>
+            <span class="dot dot--mint"></span>
+          </span>
+          <span class="terminal-title">✦ clifford.exe ✦</span>
+        </header>
+        <div class="pane-body pane-body--animation">
+          <canvas id="animation" width="1000" height="1000" aria-label="clifford attractor animation"></canvas>
+        </div>
+      </section>
+
+      <section class="terminal-window pane pane--terminal" aria-label="terminal window">
+        <header class="terminal-bar">
+          <span class="dots" aria-hidden="true">
+            <span class="dot dot--pink"></span>
+            <span class="dot dot--lavender"></span>
+            <span class="dot dot--mint"></span>
+          </span>
+          <span class="terminal-title">✦ terminal ✦</span>
+        </header>
+        <div class="pane-body pane-body--terminal">
+          <pre id="terminal-output" class="terminal-output" aria-live="off"></pre>
+          <div id="terminal-error" class="terminal-error" role="status"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>✦ made by ♡ Elle · 2026 ✦</p>
+      <p class="footer-sub">built with HTML, CSS &amp; JS</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="clifford-app.js"></script>
+  </body>
+</html>
