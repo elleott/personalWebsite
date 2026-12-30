@@ -152,6 +152,8 @@
             <textarea name="message" data-fs-field rows="5" placeholder="say something nice~" required></textarea>
             <span class="field-error" data-fs-error="message"></span>
           </label>
+          <!-- Formspree honeypot: bots that fill this are silently ignored -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
           <button type="submit" class="btn" data-fs-submit-btn>send it ♡</button>
         </form>
         <p id="form-status" class="form-status"></p>
