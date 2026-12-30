@@ -1,18 +1,18 @@
-// blog.js — renders blog posts (from posts.js) into blog.html.
 const postsList = document.getElementById('posts-list');
-
-function renderTags(tags) {
-  return tags.map(tag => `<span class="post-tag">${tag}</span>`).join('');
-}
 
 function renderPost(post) {
   return `
     <article class="post-card" id="${post.id}">
       <div class="post-header">
-        <div class="post-meta">
+        <span class="frame-inset" aria-hidden="true"></span>
+        <span class="frame-diamond d1" aria-hidden="true"></span>
+        <span class="frame-diamond d2" aria-hidden="true"></span>
+        <span class="frame-diamond d3" aria-hidden="true"></span>
+        <span class="frame-diamond d4" aria-hidden="true"></span>
+        <p class="post-meta">
           <span class="post-date">${post.date}</span>
-          ${renderTags(post.tags)}
-        </div>
+          <span class="post-tags">${post.tags.join(' · ')}</span>
+        </p>
         <h2 class="post-title">${post.title}</h2>
       </div>
       <div class="post-body">

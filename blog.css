@@ -1,139 +1,77 @@
-/* blog.css — additional styles for blog.html */
+/* ── background ── */
+body { background-image: var(--woven); background-attachment: fixed; }
 
-.blog-main {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(201,160,255,0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(255,105,180,0.06) 0%, transparent 50%),
-    var(--bg);
-}
+.blog-main .container { max-width: 720px; padding-top: 24px; }
 
-.blog-hero {
-  text-align: center;
-  padding: 60px 0 48px;
-}
-
-.blog-hero h1 {
-  font-family: var(--font-pixel);
-  font-size: clamp(0.9rem, 2.5vw, 1.3rem);
-  color: var(--pink);
-  text-shadow: 0 0 20px var(--pink-glow);
-  letter-spacing: 3px;
-  margin-bottom: 16px;
-}
-
-.blog-subtitle {
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-/* ── Post cards ── */
+/* ── post cards ── */
 .post-card {
-  max-width: 680px;
-  margin: 0 auto 36px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  margin: 36px 0 0;
+  border: 1px solid var(--metal);
+  border-radius: var(--radius);
   overflow: hidden;
-  background: rgba(26,10,46,0.85);
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-
-.post-card:hover {
-  border-color: var(--pink-dim);
-  box-shadow: 0 0 28px var(--pink-glow);
-  transform: translateY(-2px);
+  background: var(--wool);
 }
 
 .post-header {
-  background: linear-gradient(135deg, #3a1050, #2a0840);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 24px;
+  position: relative;
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--metal);
+  background-color: var(--panel);
+  background-image: linear-gradient(105deg, rgba(255,255,255,0) 32%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 68%);
+  color: var(--panel-ink);
 }
 
 .post-meta {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
   flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variation-settings: 'SOFT' 0, 'WONK' 0;
 }
-
-.post-date {
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.post-tag {
-  font-family: var(--font-pixel);
-  font-size: 0.45rem;
-  color: var(--bg);
-  background: var(--lavender-dim);
-  padding: 3px 8px;
-  border-radius: 999px;
-  letter-spacing: 1px;
-}
+.post-date { font-weight: 600; }
+.post-tags { opacity: 0.72; }
 
 .post-title {
-  font-family: var(--font-pixel);
-  font-size: clamp(0.6rem, 1.5vw, 0.85rem);
-  color: var(--lavender);
-  letter-spacing: 1px;
-  line-height: 1.8;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  margin-top: 10px;
 }
 
 .post-body {
-  padding: 24px 28px;
-  font-size: 0.98rem;
-  line-height: 1.9;
+  padding: 24px 32px 28px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-variation-settings: 'SOFT' 10, 'WONK' 0;
+  color: var(--silk);
 }
-
-.post-body p { margin-bottom: 16px; color: var(--text); }
-.post-body p:last-child { margin-bottom: 0; }
-
-.post-body code {
-  font-family: 'Courier New', monospace;
-  background: rgba(201,160,255,0.12);
-  color: var(--lavender);
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-size: 0.9em;
-}
-
+.post-body p { margin-bottom: 16px; }
+.post-body code { background: var(--velvet); color: var(--lavender); padding: 2px 7px; border-radius: var(--radius); font-size: 0.9em; }
 .post-body em { color: var(--pink); font-style: italic; }
 
-.post-list {
-  list-style: none;
-  margin: 4px 0 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.post-list li {
-  padding-left: 20px;
-  position: relative;
-  color: var(--text);
-}
-
+.post-list { list-style: none; margin: 4px 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.post-list li { padding-left: 20px; position: relative; }
 .post-list li::before {
-  content: '✦';
+  content: "";
   position: absolute;
-  left: 0;
-  color: var(--pink);
-  font-size: 0.75rem;
+  left: 3px;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  background: var(--metal);
+  border-radius: 1px;
+  transform: rotate(45deg);
 }
 
-.post-sig {
-  color: var(--pink) !important;
-  font-weight: 800;
-  font-style: italic;
-  margin-top: 20px !important;
-}
+.post-sig { color: var(--pink); font-style: italic; margin-top: 20px !important; }
 
-/* ── Blog hero top padding override ── */
-.blog-main .container {
-  padding-top: 0;
+@media (max-width: 640px) {
+  .blog-main .container { padding: 16px 16px 56px; }
+  .post-card { margin-top: 24px; }
+  .post-header { padding: 24px 22px; }
+  .post-body { padding: 20px 22px 24px; }
+  .post-meta { font-size: 0.95rem; }
 }
