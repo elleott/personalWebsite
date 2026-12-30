@@ -16,8 +16,8 @@ const posts = [
       </p>
       <p>
         been actually learning a lot of fun new things in my cloud programing class. I also want to practice more functional
-        programing in my free time. It could be done in javascript but that's boring. Let's get weird with it, like <em>Haskel</em>
-        or <em> Lisp </em>
+        programing in my free time. It could be done in javascript but that's boring. Let's get weird with it, like Haskel
+        or Lisp
       </p>
     `,
   },
@@ -25,14 +25,14 @@ const posts = [
     id: 'post-salesforce',
     date: '2026-07-25',
     tags: ['salesforce', 'opinion'],
-    title: 'why i think salesforce is actually fun ✦',
+    title: 'why i think salesforce is actually fun',
     sig: 'Elle ♡',
     body: `
       <p>
         okay hear me out — everyone get's a little eeked out when I mention that I've been working
         in salesforce. a proprietary platform that is finiky and hard to work with. it has lots of
         abandoned pieces. They do one update and suddenly this modal close button doesn't work
-        anymore. and lets not talk about <em>Copado</em>
+        anymore. and lets not talk about Copado
       </p>
       <p>
         but i can't help but like it. sure, that comes with it being my first internship and i haven't
@@ -56,7 +56,7 @@ const posts = [
       <p>
         ok, so I need to have some projects to work on and build up my portfolio. one that has been
         coming to me is a theater website. there are too many small theaters in my city and it is
-        hard to keep track of them all. <em>i don't want it to be my full time job to keep up with them.</em>
+        hard to keep track of them all. i don't want it to be my full time job to keep up with them.
       </p>
       <p>
         this is an extension of a project that my husband and friends were going to make together, but
@@ -77,7 +77,7 @@ const posts = [
     id: 'post-setup',
     date: '2026-07-01',
     tags: ['tools', 'setup'],
-    title: 'setting up my dev environment 🌸',
+    title: 'setting up my dev environment',
     sig: 'Elle ♡',
     body: `
       <p>
@@ -91,7 +91,7 @@ const posts = [
       </ul>
       <p>
           mostly just going to try and make this website cute and fun
-          with a little bit of learning thrown in there ✦
+          with a little bit of learning thrown in there
       </p>
     `,
   },
